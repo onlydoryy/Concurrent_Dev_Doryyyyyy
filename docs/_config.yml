@@ -1,0 +1,6 @@
+title: Concurrent Development
+description: Essential Labs documentation
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true

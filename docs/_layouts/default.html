@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ site.description | escape }}">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Site">
+      <a class="brand" href="{{ '/' | relative_url }}">Concurrent Development</a>
+      <a href="https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy">GitHub repository</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    {% unless page.url == '/' %}<a class="back" href="{{ '/' | relative_url }}">All labs</a>{% endunless %}
+    {{ content }}
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy/blob/main/docs/{{ page.path | uri_escape }}">Markdown on GitHub</a>
+  </footer>
+</body>
+</html>
