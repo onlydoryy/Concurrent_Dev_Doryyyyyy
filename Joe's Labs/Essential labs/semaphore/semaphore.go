@@ -12,29 +12,33 @@ import (
 	"time"
 )
 
-// make struct containing channel
-// add init, acquire and release
+// semaphore limits the number of tasks that can hold a slot at once.
 type semaphore struct {
-	theCounter chan struct{}
+	slots chan struct{}
 }
 
-//space added at func and "Acqite" changed to "Acquire" -- "Semaphore" changed to "semaphore" -- //!!!Amelia Hamulewicz!!! spotted there was no curly brackets
-/*func Acquire(sem *semaphore) {
-
+func newSemaphore(limit int) semaphore {
+	return semaphore{slots: make(chan struct{}, limit)}
 }
 
-*/
+func (s semaphore) Acquire() {
+	s.slots <- struct{}{}
+}
+
+func (s semaphore) Release() {
+	<-s.slots
+}
+
 func main() {
-	maxGoroutines := 5
-	semaphore := make(chan struct{}, maxGoroutines)
+	sem := newSemaphore(5)
 
 	var wg sync.WaitGroup
 	for i := 0; i < 20; i++ {
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
-			semaphore <- struct{}{}
-			defer func() { <-semaphore }()
+			sem.Acquire()
+			defer sem.Release()
 
 			// Simulate a task
 			fmt.Printf("Running task %d\n", i)
@@ -44,7 +48,7 @@ func main() {
 	wg.Wait()
 }
 
-/* Output with unused function commented out:
+/* Example output:
 Running task 0
 Running task 2
 Running task 1

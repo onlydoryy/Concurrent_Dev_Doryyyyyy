@@ -24,7 +24,7 @@ go run .
 
 ## Expected Output
 
-The output should follow this sequence:
+Both Part A messages appear before either Part B message. The two Part B messages can appear in either order. One possible run is:
 
 ```text
 StuffOne - Part A
@@ -33,7 +33,7 @@ StuffTwo - PartB
 StuffOne - PartB
 ```
 
-The second goroutine waits for five seconds before sending its message and receiving the signal.
+The second goroutine sleeps for five seconds, prints its Part A message, and then receives the signal from the first goroutine.
 
 ## Implementation Notes
 

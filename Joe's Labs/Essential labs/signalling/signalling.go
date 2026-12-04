@@ -39,11 +39,11 @@ func main() {
 	wg.Add(2)
 	go doStuffOne()
 	go doStuffTwo()
-	wg.Wait() //wait here until everyone (10 go routines) is done
+	wg.Wait() // Wait for both goroutines to finish.
 
 }
 
-/* Output:
+/* Example output (the Part B order can vary):
 StuffOne - Part A
 StuffTwo - Part A
 StuffTwo - PartB

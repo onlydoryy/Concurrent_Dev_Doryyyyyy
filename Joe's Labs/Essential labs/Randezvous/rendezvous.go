@@ -56,7 +56,7 @@ func main() {
 		bArrived <- struct{}{} // Release each waiting goroutine
 	}
 
-	wg.Wait() //wait here until everyone (10 go routines) is done
+	wg.Wait() // Wait for all five goroutines to finish.
 
 }
 

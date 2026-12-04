@@ -22,14 +22,12 @@ Alternatively, open a terminal in this folder and run:
 go run .
 ```
 
-## Current Implementation Status
+## Expected Behaviour
 
-**The current source code does not complete successfully.** Each goroutine sends a signal on `aArrived` and then waits to receive from `bArrived`. The main function receives the arrival signals but does not send any values on `bArrived`. As a result, the goroutines remain blocked and the program eventually reports a deadlock.
-
-This note documents the behaviour of the code currently in the repository; the rendezvous signalling still needs to be completed.
+Each of the five goroutines prints Part A, sends an arrival signal on `aArrived`, and waits on `bArrived`. After receiving all five arrival signals, the main goroutine sends one release signal per worker. All five Part A messages therefore appear before any Part B message.
 
 ## Implementation Notes
 
 - Goroutines represent the concurrent tasks.
 - Unbuffered channels are used for synchronisation.
-- A `sync.WaitGroup` is intended to wait for all goroutines to finish.
+- A `sync.WaitGroup` waits for all five goroutines to finish.

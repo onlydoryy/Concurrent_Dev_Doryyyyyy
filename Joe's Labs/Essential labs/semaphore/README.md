@@ -31,6 +31,6 @@ The order of the task messages is not guaranteed and may differ between runs.
 ## Implementation Notes
 
 - A buffered channel with a capacity of five acts as the semaphore.
-- Sending to the channel acquires a slot.
-- Receiving from the channel releases a slot.
+- `Acquire` sends to the channel to claim a slot.
+- `Release` receives from the channel to free a slot.
 - A `sync.WaitGroup` waits for all 20 tasks to finish.

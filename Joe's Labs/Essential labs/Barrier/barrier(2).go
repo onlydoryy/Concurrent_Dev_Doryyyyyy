@@ -18,8 +18,7 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Dorian Nowacki (C00288613)
-// Issues: ZERO!!!!
-// The barrier is not implemented!
+// Modified on 2026-12-04 to use the configured goroutine count.
 //--------------------------------------------
 
 //CLASSMATES I WORKED WITH:
@@ -33,12 +32,9 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"sync"
 	"time"
-
-	"golang.org/x/sync/semaphore"
 )
 
 // ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -49,15 +45,15 @@ var count = 0                        // track how many threads there are
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // Place a barrier in this function --use Mutex's and Semaphores
-func doStuff(goNum int, wg *sync.WaitGroup) bool {
+func doStuff(goNum, totalRoutines int, wg *sync.WaitGroup) bool {
 	time.Sleep(time.Second)
 	fmt.Println("Part A", goNum)
 
 	countlock.Lock() // Locking the count variable until reading or changing
 	count++          // innit
 
-	if count == 10 { //still locked - checking if count variable reached 10
-		barrier <- struct{}{} // when count is 10 - Last thread signals to the other for enterance
+	if count == totalRoutines {
+		barrier <- struct{}{} // The last arrival opens the barrier.
 	}
 
 	countlock.Unlock()    //Finished so unlocking mutex
@@ -70,29 +66,13 @@ func doStuff(goNum int, wg *sync.WaitGroup) bool {
 	return true
 }
 
-// main stays the same
 func main() {
-	totalRoutines := 10
+	const totalRoutines = 10
 	var wg sync.WaitGroup
 	wg.Add(totalRoutines)
-	//we will need some of these
-	ctx := context.TODO()
-	var theLock sync.Mutex
-	sem := semaphore.NewWeighted(int64(totalRoutines))
-	theLock.Lock()
-	sem.Acquire(ctx, 1)
 	for i := range totalRoutines { //create the go Routines here
-		go doStuff(i, &wg)
+		go doStuff(i, totalRoutines, &wg)
 	}
-	sem.Release(1)
-	theLock.Unlock()
 
 	wg.Wait() //wait for everyone to finish before exiting
 }
-
-/*without code modification:
-Output was: ABABABABAB
-
-with code modification:
-Output is: AAAAABBBBB
-*/

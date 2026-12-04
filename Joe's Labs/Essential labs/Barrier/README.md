@@ -7,7 +7,6 @@ This exercise demonstrates how to coordinate multiple goroutines using a barrier
 ## Requirements
 
 - Go **1.27.1** or later, matching the version declared in the parent `go.mod`.
-- The Go module dependency `golang.org/x/sync`, which is declared in the parent module.
 
 ## How to Run
 
@@ -23,8 +22,6 @@ Alternatively, open a terminal in this folder and run:
 go run .
 ```
 
-If dependencies have not already been downloaded, run `go mod download` from the `Essential labs` directory first.
-
 ## Expected Behaviour
 
 The program starts ten goroutines. The output should show all ten `Part A` messages before the `PartB` messages begin. The order of goroutine numbers may vary because goroutines execute concurrently.
@@ -32,5 +29,5 @@ The program starts ten goroutines. The output should show all ten `Part A` messa
 ## Implementation Notes
 
 - A `sync.Mutex` protects access to the shared counter.
-- A channel is used to coordinate the barrier.
+- The last goroutine to arrive puts a token on the channel. Each goroutine passes the token on before starting Part B.
 - A `sync.WaitGroup` keeps the main function running until all goroutines finish.
