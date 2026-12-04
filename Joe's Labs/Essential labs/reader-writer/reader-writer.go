@@ -18,6 +18,7 @@ type readerWriter struct {
 	value   int
 }
 
+// beginRead registers a reader and takes the resource lock if it is the first reader.
 func (rw *readerWriter) beginRead() int {
 	rw.rMutex.Lock()
 	defer rw.rMutex.Unlock()
@@ -30,6 +31,7 @@ func (rw *readerWriter) beginRead() int {
 	return rw.readers
 }
 
+// endRead unregisters a reader and releases the resource lock when the last reader leaves.
 func (rw *readerWriter) endRead() {
 	rw.rMutex.Lock()
 	defer rw.rMutex.Unlock()
@@ -41,6 +43,7 @@ func (rw *readerWriter) endRead() {
 	}
 }
 
+// read displays the shared value while holding access as part of the reader group.
 func (rw *readerWriter) read(id int) {
 	active := rw.beginRead()
 	defer rw.endRead()
@@ -50,6 +53,7 @@ func (rw *readerWriter) read(id int) {
 	time.Sleep(40 * time.Millisecond) // Simulate time spent reading.
 }
 
+// write increments and displays the shared value while holding exclusive access.
 func (rw *readerWriter) write(id int) {
 	rw.wMutex.Lock()
 	defer rw.wMutex.Unlock()
@@ -59,6 +63,7 @@ func (rw *readerWriter) write(id int) {
 	fmt.Printf("Writer %d updated the value to %d\n", id, rw.value)
 }
 
+// main launches the reader and writer goroutines and prints the final value.
 func main() {
 	const readerCount = 5
 	const writerCount = 3
@@ -68,12 +73,14 @@ func main() {
 
 	wg.Add(readerCount + writerCount)
 	for i := range readerCount {
+		// Run one reader and signal when it finishes.
 		go func(id int) {
 			defer wg.Done()
 			shared.read(id)
 		}(i + 1)
 	}
 	for i := range writerCount {
+		// Run one writer and signal when it finishes.
 		go func(id int) {
 			defer wg.Done()
 			shared.write(id)

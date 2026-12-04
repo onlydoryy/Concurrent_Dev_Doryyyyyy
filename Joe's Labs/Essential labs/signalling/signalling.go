@@ -15,10 +15,12 @@ import (
 
 //Global variables shared between functions --A BAD IDEA
 
+// main runs two goroutines that synchronise on an unbuffered channel.
 func main() {
 	var wg sync.WaitGroup
 	barrier := make(chan bool)
 
+	// doStuffOne finishes Part A and sends a signal before starting Part B.
 	doStuffOne := func() bool {
 		fmt.Println("StuffOne - Part A")
 		//wait here
@@ -27,6 +29,7 @@ func main() {
 		wg.Done()
 		return true
 	}
+	// doStuffTwo finishes its own Part A and waits for the signal before starting Part B.
 	doStuffTwo := func() bool {
 		time.Sleep(time.Second * 5)
 		fmt.Println("StuffTwo - Part A")

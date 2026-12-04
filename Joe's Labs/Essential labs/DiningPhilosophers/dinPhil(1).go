@@ -18,6 +18,7 @@ import (
 	"time"
 )
 
+// think simulates a philosopher thinking for a randomly chosen duration.
 func think(index int) {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
@@ -25,6 +26,7 @@ func think(index int) {
 	fmt.Println("Phil:", index, "was thinking")
 }
 
+// eat simulates a philosopher eating while holding both forks.
 func eat(index int) {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
@@ -32,6 +34,7 @@ func eat(index int) {
 	fmt.Println("Phil:", index, "was eating")
 }
 
+// getForks takes both adjacent forks in increasing index order to break circular wait.
 func getForks(index int, forks map[int]chan bool) {
 	if index == 4 {
 		forks[(index+1)%5] <- true
@@ -42,11 +45,13 @@ func getForks(index int, forks map[int]chan bool) {
 	}
 }
 
+// putForks returns both forks so neighbouring philosophers can use them.
 func putForks(index int, forks map[int]chan bool) {
 	<-forks[index]
 	<-forks[(index+1)%5]
 }
 
+// doPhilStuff runs five thinking and eating cycles and signals completion.
 func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool) {
 	defer wg.Done()
 
@@ -58,6 +63,7 @@ func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool) {
 	}
 }
 
+// main creates the shared forks and starts one worker for each philosopher.
 func main() {
 	var wg sync.WaitGroup
 

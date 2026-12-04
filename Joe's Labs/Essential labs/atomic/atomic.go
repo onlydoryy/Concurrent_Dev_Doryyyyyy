@@ -16,6 +16,7 @@ import (
 // Global variables shared between functions --A BAD IDEA
 var wg sync.WaitGroup
 
+// addsAtomic increments the shared counter n times with atomic operations and signals completion.
 func addsAtomic(n int, total *atomic.Int64) bool {
 	for i := 0; i < n; i++ {
 		total.Add(1)
@@ -24,6 +25,7 @@ func addsAtomic(n int, total *atomic.Int64) bool {
 	return true
 }
 
+// main runs ten workers and prints the final atomic counter after they finish.
 func main() {
 
 	var total atomic.Int64

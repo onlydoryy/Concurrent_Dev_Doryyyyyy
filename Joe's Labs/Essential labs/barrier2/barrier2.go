@@ -38,6 +38,7 @@ type barrier struct {
 	leave  chan struct{}
 }
 
+// newBarrier creates a reusable barrier that expects total workers in each round.
 func newBarrier(total int32) *barrier {
 	b := &barrier{
 		total:  total,
@@ -48,6 +49,7 @@ func newBarrier(total int32) *barrier {
 	return b
 }
 
+// wait blocks until all workers arrive and resets the two gates before they leave.
 func (b *barrier) wait() {
 	// The last arrival closes the departure gate and opens the arrival gate.
 	if b.count.Add(1) == b.total {
@@ -67,6 +69,7 @@ func (b *barrier) wait() {
 	b.leave <- struct{}{}
 }
 
+// doStuff runs Part A and Part B around the same barrier in each round.
 func doStuff(worker, rounds int, b *barrier, wg *sync.WaitGroup) {
 	defer wg.Done()
 	for round := 1; round <= rounds; round++ {
@@ -76,6 +79,7 @@ func doStuff(worker, rounds int, b *barrier, wg *sync.WaitGroup) {
 	}
 }
 
+// main starts ten workers and waits for them to complete three rounds.
 func main() {
 	const totalRoutines = 10
 	const rounds = 3

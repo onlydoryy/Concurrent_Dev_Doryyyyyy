@@ -24,6 +24,8 @@ var aArrived = make(chan struct{})
 var bArrived = make(chan struct{})
 
 // Joeseph code
+
+// WorkWithRendezvous signals that Part A is complete and waits for the main goroutine to release Part B.
 func WorkWithRendezvous(wg *sync.WaitGroup, Num int) bool {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
@@ -39,6 +41,7 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int) bool {
 	return true
 }
 
+// main waits for all five Part A signals before releasing the workers and waiting for them to finish.
 func main() {
 	//barrier := make(chan bool)
 	var wg sync.WaitGroup

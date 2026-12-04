@@ -51,8 +51,10 @@
 
 class Event {
 public:
+    // Event stores the identifier assigned by the producer.
     explicit Event(int id) : id_(id) {}
 
+    // consume reports that this event was processed by the consumer.
     void consume() const {
         std::cout << "Consumed event " << id_ << '\n';
     }

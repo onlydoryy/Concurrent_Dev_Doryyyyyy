@@ -45,6 +45,8 @@ var count = 0                        // track how many threads there are
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // Place a barrier in this function --use Mutex's and Semaphores
+
+// doStuff completes Part A, waits until all workers reach the barrier, and then completes Part B.
 func doStuff(goNum, totalRoutines int, wg *sync.WaitGroup) bool {
 	time.Sleep(time.Second)
 	fmt.Println("Part A", goNum)
@@ -66,6 +68,7 @@ func doStuff(goNum, totalRoutines int, wg *sync.WaitGroup) bool {
 	return true
 }
 
+// main starts ten workers and waits for them to finish both parts.
 func main() {
 	const totalRoutines = 10
 	var wg sync.WaitGroup

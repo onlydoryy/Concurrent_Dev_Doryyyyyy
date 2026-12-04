@@ -18,24 +18,29 @@ type semaphore struct {
 	slots chan struct{}
 }
 
+// newSemaphore creates a channel-backed semaphore with the given capacity.
 func newSemaphore(limit int) semaphore {
 	return semaphore{slots: make(chan struct{}, limit)}
 }
 
+// Acquire claims a slot, blocking until a slot is available.
 func (s semaphore) Acquire() {
 	s.slots <- struct{}{}
 }
 
+// Release frees a slot for another worker.
 func (s semaphore) Release() {
 	<-s.slots
 }
 
+// main starts twenty tasks with a shared five-slot semaphore and waits for them to finish.
 func main() {
 	sem := newSemaphore(5)
 
 	var wg sync.WaitGroup
 	for i := 0; i < 20; i++ {
 		wg.Add(1)
+		// Run one task while holding a semaphore slot.
 		go func(i int) {
 			defer wg.Done()
 			sem.Acquire()

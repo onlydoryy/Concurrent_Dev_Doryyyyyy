@@ -16,6 +16,7 @@ import (
 var wg sync.WaitGroup
 var total int64
 
+// adds increments the shared counter n times, using the mutex to protect each update.
 func adds(n int, theLock *sync.Mutex) bool {
 	for i := 0; i < n; i++ {
 		theLock.Lock()
@@ -26,6 +27,7 @@ func adds(n int, theLock *sync.Mutex) bool {
 	return true
 }
 
+// main runs ten workers with one shared mutex and prints the counter after they finish.
 func main() {
 
 	//theLock will be passed by reference between go routines

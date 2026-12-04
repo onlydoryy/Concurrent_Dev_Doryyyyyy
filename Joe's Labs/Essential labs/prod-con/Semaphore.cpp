@@ -9,6 +9,7 @@
 
 
 
+// Wait blocks until the count is positive and then claims one permit.
 void Semaphore::Wait()
 {
       std::unique_lock< std::mutex > lock(m_mutex);
@@ -16,6 +17,7 @@ void Semaphore::Wait()
       --m_uiCount;
 }
 
+// Signal returns one permit and wakes a waiting thread.
 void Semaphore::Signal()
 {
       std::unique_lock< std::mutex > lock(m_mutex);

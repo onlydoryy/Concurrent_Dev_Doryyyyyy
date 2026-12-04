@@ -27,6 +27,7 @@ import (
 // This use of a semaphore mimics a typical “worker pool” pattern, but without
 // the need to explicitly shut down idle workers when the work is done.
 
+// main uses a weighted semaphore to limit parallel Collatz calculations and prints the results in input order.
 func main() {
 	ctx := context.TODO()
 
@@ -45,6 +46,7 @@ func main() {
 			break
 		}
 
+		// Calculate this input and return its permit when the worker finishes.
 		go func(i int) {
 			defer sem.Release(1)
 			out[i] = collatzSteps(i + 1)

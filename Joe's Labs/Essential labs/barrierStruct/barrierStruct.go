@@ -19,6 +19,7 @@ type barrier struct {
 	count   int
 }
 
+// createBarrier returns a shared barrier that releases total workers once.
 func createBarrier(total int) *barrier {
 	// Share a pointer so workers use the same barrier without copying its mutex.
 	return &barrier{
@@ -27,6 +28,7 @@ func createBarrier(total int) *barrier {
 	}
 }
 
+// wait records an arrival and blocks until the last worker closes the channel.
 func (b *barrier) wait() {
 	b.theLock.Lock()
 	b.count++
@@ -40,6 +42,7 @@ func (b *barrier) wait() {
 	<-b.theChan
 }
 
+// WorkWithRendezvous runs Part A, waits at the shared barrier, and then runs Part B.
 func WorkWithRendezvous(wg *sync.WaitGroup, worker int, b *barrier) {
 	defer wg.Done()
 	time.Sleep(time.Duration(rand.IntN(5)) * time.Second)
@@ -48,6 +51,7 @@ func WorkWithRendezvous(wg *sync.WaitGroup, worker int, b *barrier) {
 	fmt.Println("PartB", worker)
 }
 
+// main starts five workers with the same barrier and waits for them to finish.
 func main() {
 	const threadCount = 5
 	b := createBarrier(threadCount)

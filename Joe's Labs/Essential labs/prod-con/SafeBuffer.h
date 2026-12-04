@@ -58,12 +58,14 @@
 template<typename T>
 class SafeBuffer {
 public:
+    // SafeBuffer starts with capacity available slots and zero ready items.
     explicit SafeBuffer(unsigned int capacity) : spaces_(capacity), ready_(0) {
         if (capacity == 0) {
             throw std::invalid_argument("buffer capacity must be positive");
         }
     }
 
+    // put waits for space, adds the item to the queue, and signals the consumer.
     void put(T item) {
         // Wait for space outside the queue lock so the consumer can free a slot.
         spaces_.Wait();
@@ -77,6 +79,7 @@ public:
         ready_.Signal();
     }
 
+    // get waits for a ready item, removes the oldest item, and frees its slot.
     T get() {
         static_assert(std::is_nothrow_move_constructible<T>::value,
                       "buffer elements must be safely movable");
