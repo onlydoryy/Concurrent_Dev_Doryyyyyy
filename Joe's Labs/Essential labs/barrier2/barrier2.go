@@ -21,6 +21,9 @@
 // Description: Reusable barrier with an atomic arrival count and two channels.
 //--------------------------------------------
 
+// CLASSMATES I WORKED WITH:
+// Sean McGrath
+
 package main
 
 import (

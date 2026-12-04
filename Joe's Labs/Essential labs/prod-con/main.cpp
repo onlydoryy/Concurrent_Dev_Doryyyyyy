@@ -2,6 +2,9 @@
 // Copyright (c) 2026 Dorian Nowacki (student contributions)
 // Completed from the Producer–Consumer course starter.
 
+// CLASSMATES I WORKED WITH:
+// Sean McGrath
+
 #include "Event.h"
 #include "SafeBuffer.h"
 

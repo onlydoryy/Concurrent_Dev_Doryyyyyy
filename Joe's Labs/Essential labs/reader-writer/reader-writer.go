@@ -1,3 +1,6 @@
+// CLASSMATES I WORKED WITH:
+// Sean McGrath
+
 // Readers–Writers Problem
 // Dorian Nowacki (C00288613)
 // Copyright (c) 2026 Dorian Nowacki

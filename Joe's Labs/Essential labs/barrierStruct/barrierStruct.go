@@ -2,6 +2,9 @@
 // Copyright (c) 2026 Dorian Nowacki (student contributions)
 // Completed from the Barrier Struct course starter.
 
+// CLASSMATES I WORKED WITH:
+// Sean McGrath
+
 package main
 
 import (
