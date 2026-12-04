@@ -1,4 +1,5 @@
 // Dorian Nowacki (C00288613)
+// Copyright (c) 2026 Dorian Nowacki (student contributions)
 // Completed from the Barrier Struct course starter.
 
 package main

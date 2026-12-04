@@ -5,6 +5,7 @@
 // GPL Licence
 //
 // Dorian Nowacki
+// Copyright (c) 2026 Dorian Nowacki (student contributions)
 // C00288613
 // 02-11-2026
 

@@ -1,5 +1,6 @@
 // Readers–Writers Problem
 // Dorian Nowacki (C00288613)
+// Copyright (c) 2026 Dorian Nowacki
 //
 // Implements the two-mutex reader-preference algorithm used in class.
 package main

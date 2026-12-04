@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Dorian Nowacki (student contributions)
+
 //CLASSMATES I WORKED WITH:
 //Mark lambert (brains of the operation)
 //Amelia Hamulewicz (judging me >:( )
