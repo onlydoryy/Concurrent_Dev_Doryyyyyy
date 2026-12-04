@@ -1,0 +1,60 @@
+// Dorian Nowacki (C00288613)
+// Completed from the Barrier Struct course starter.
+
+package main
+
+import (
+	"fmt"
+	"math/rand/v2"
+	"sync"
+	"time"
+)
+
+// The barrier keeps the channel, mutex, and counters together.
+type barrier struct {
+	theChan chan struct{}
+	theLock sync.Mutex
+	total   int
+	count   int
+}
+
+func createBarrier(total int) *barrier {
+	// Share a pointer so workers use the same barrier without copying its mutex.
+	return &barrier{
+		theChan: make(chan struct{}),
+		total:   total,
+	}
+}
+
+func (b *barrier) wait() {
+	b.theLock.Lock()
+	b.count++
+	if b.count == b.total {
+		// Closing the channel releases every waiting worker at once.
+		close(b.theChan)
+	}
+	b.theLock.Unlock()
+
+	// Wait outside the mutex so the other workers can record their arrival.
+	<-b.theChan
+}
+
+func WorkWithRendezvous(wg *sync.WaitGroup, worker int, b *barrier) {
+	defer wg.Done()
+	time.Sleep(time.Duration(rand.IntN(5)) * time.Second)
+	fmt.Println("Part A", worker)
+	b.wait()
+	fmt.Println("PartB", worker)
+}
+
+func main() {
+	const threadCount = 5
+	b := createBarrier(threadCount)
+	var wg sync.WaitGroup
+
+	wg.Add(threadCount)
+	for worker := range threadCount {
+		go WorkWithRendezvous(&wg, worker, b)
+	}
+	wg.Wait()
+}
