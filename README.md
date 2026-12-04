@@ -1,6 +1,21 @@
 # Concurrent Development
 
-The [Essential labs](Joe%27s%20Labs/Essential%20labs) folder contains the Go concurrency exercises.
+The [Essential labs](Joe%27s%20Labs/Essential%20labs) folder contains eleven Go labs and the C++ Producer–Consumer lab. Each lab has a README with run instructions and a separate documentation file.
+
+## Essential labs
+
+- [Atomic Operations](Joe%27s%20Labs/Essential%20labs/atomic/README.md)
+- [Mutex](Joe%27s%20Labs/Essential%20labs/mutex/README.md)
+- [Barrier](Joe%27s%20Labs/Essential%20labs/Barrier/README.md)
+- [Reusable Barrier](Joe%27s%20Labs/Essential%20labs/barrier2/README.md)
+- [Barrier Struct](Joe%27s%20Labs/Essential%20labs/barrierStruct/README.md)
+- [Rendezvous](Joe%27s%20Labs/Essential%20labs/Randezvous/README.md)
+- [Semaphore](Joe%27s%20Labs/Essential%20labs/semaphore/README.md)
+- [Signalling](Joe%27s%20Labs/Essential%20labs/signalling/README.md)
+- [Dining Philosophers](Joe%27s%20Labs/Essential%20labs/DiningPhilosophers/README.md)
+- [Collatz Conjecture](Joe%27s%20Labs/Essential%20labs/sem-ex/README.md)
+- [Producer–Consumer](Joe%27s%20Labs/Essential%20labs/prod-con/README.md)
+- [Readers–Writers](Joe%27s%20Labs/Essential%20labs/reader-writer/README.md)
 
 ## Licensing
 

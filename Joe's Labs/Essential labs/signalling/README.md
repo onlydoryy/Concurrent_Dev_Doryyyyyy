@@ -40,3 +40,8 @@ The second goroutine sleeps for five seconds, prints its Part A message, and the
 - Two goroutines perform separate tasks.
 - An unbuffered channel passes a synchronisation signal between them.
 - A `sync.WaitGroup` waits for both goroutines to finish.
+
+## Documentation and GitHub
+
+- [Lab documentation](DOCUMENTATION.md)
+- [Concurrent Development GitHub repository](https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy)

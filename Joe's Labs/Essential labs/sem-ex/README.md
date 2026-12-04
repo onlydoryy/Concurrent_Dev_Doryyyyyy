@@ -34,3 +34,8 @@ The program prints an integer slice containing the Collatz step count for each i
 - A weighted semaphore from `golang.org/x/sync/semaphore` limits concurrent work.
 - Goroutines calculate the Collatz step count for individual values.
 - The semaphore is used to wait for all outstanding calculations to finish.
+
+## Documentation and GitHub
+
+- [Lab documentation](DOCUMENTATION.md)
+- [Concurrent Development GitHub repository](https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy)

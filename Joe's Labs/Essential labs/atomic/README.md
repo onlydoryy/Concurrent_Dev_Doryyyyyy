@@ -30,10 +30,15 @@ The program starts ten goroutines and should finish by printing:
 10000
 ```
 
-The goroutine start messages may appear in a different order between runs.
+The launch loop prints the worker IDs in order.
 
 ## Implementation Notes
 
 - `atomic.Int64` stores the shared counter.
 - The `Add` method performs each increment atomically.
 - A `sync.WaitGroup` waits for all ten goroutines to finish.
+
+## Documentation and GitHub
+
+- [Lab documentation](DOCUMENTATION.md)
+- [Concurrent Development GitHub repository](https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy)

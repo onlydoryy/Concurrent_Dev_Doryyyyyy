@@ -34,3 +34,8 @@ The order of the task messages is not guaranteed and may differ between runs.
 - `Acquire` sends to the channel to claim a slot.
 - `Release` receives from the channel to free a slot.
 - A `sync.WaitGroup` waits for all 20 tasks to finish.
+
+## Documentation and GitHub
+
+- [Lab documentation](DOCUMENTATION.md)
+- [Concurrent Development GitHub repository](https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy)

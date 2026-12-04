@@ -38,3 +38,8 @@ All philosophers have finished eating.
 - Buffered channels represent the forks.
 - A `sync.WaitGroup` waits for all philosophers to finish.
 - Random delays are used to simulate thinking and eating.
+
+## Documentation and GitHub
+
+- [Lab documentation](DOCUMENTATION.md)
+- [Concurrent Development GitHub repository](https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy)

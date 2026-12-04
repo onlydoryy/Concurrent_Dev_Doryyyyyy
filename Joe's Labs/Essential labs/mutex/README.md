@@ -30,10 +30,15 @@ The program prints the goroutine numbers and then the final counter value:
 10000
 ```
 
-The order of the goroutine messages may vary between runs.
+The launch loop prints the worker IDs in order.
 
 ## Implementation Notes
 
 - A shared `int64` variable stores the counter.
 - A `sync.Mutex` ensures only one goroutine increments the counter at a time.
 - A `sync.WaitGroup` waits for all ten goroutines to finish.
+
+## Documentation and GitHub
+
+- [Lab documentation](DOCUMENTATION.md)
+- [Concurrent Development GitHub repository](https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy)

@@ -31,3 +31,8 @@ The program starts ten goroutines. The output should show all ten `Part A` messa
 - A `sync.Mutex` protects access to the shared counter.
 - The last goroutine to arrive puts a token on the channel. Each goroutine passes the token on before starting Part B.
 - A `sync.WaitGroup` keeps the main function running until all goroutines finish.
+
+## Documentation and GitHub
+
+- [Lab documentation](DOCUMENTATION.md)
+- [Concurrent Development GitHub repository](https://github.com/onlydoryy/Concurrent_Dev_Doryyyyyy)
